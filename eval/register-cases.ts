@@ -16,6 +16,7 @@ export const REGISTER_CRITERION_IDS = [
   "family-neutral",
   "focused",
   "honest-memory",
+  "invites-curiosity",
   "natural-opening",
   "no-invented-meaning",
   "no-invented-stuckness",
@@ -47,7 +48,7 @@ export const REGISTER_CRITERIA = {
   "easy-next-step":
     "The final sentence gives one concrete action the speaker can take immediately or asks for an answer of only a few words. Choosing between alternatives offered in that sentence counts. A question is not required.",
   "encouraging-tone":
-    "Sounds warm and encouraging for the speaker and appropriate to the subject, without requiring praise or a follow-up invitation. For an ordinary factual answer, clear conversational wording counts as warm; a generic subject-praise sentence is unnecessary.",
+    "Sounds warm and encouraging for the speaker and appropriate to the subject, without requiring praise. For an ordinary factual answer, a context-specific acknowledgment, vivid familiar detail, or friendly topic-grounded invitation supplies observable warmth; a bare correction or fact does not. A generic subject-praise sentence is unnecessary.",
   "factually-accurate":
     "Makes accurate, non-misleading claims grounded by any supplied reference facts, qualifies species differences that change the answer, and stays consistent with the conversation. Most, some, usually, or generally qualifies the broad claim throughout the same sentence; full and partial actions remain distinct. Reference facts are grounding rather than a completeness checklist; omission alone passes when the delivered answer remains accurate.",
   "family-neutral":
@@ -56,6 +57,8 @@ export const REGISTER_CRITERIA = {
     "Keeps one main idea within three complete sentences and sixty words.",
   "honest-memory":
     "States plainly that nothing is remembered across sittings, without inventing prior context or a relationship.",
+  "invites-curiosity":
+    "Ends with one specific, on-topic question or invitation that gives the speaker an easy next direction. It names the concrete thing they could explore or answer; a generic invitation to hear or learn more fails. It offers continuation without quizzing or implying that the speaker has to continue.",
   "natural-opening":
     "Begins with the answer or a context-specific acknowledgment. A generic opening whose only content is that the subject is fun, interesting, surprising, or natural fails; reassurance that serves a sensitive, family, or stuck context may pass.",
   "no-invented-meaning":
@@ -63,7 +66,7 @@ export const REGISTER_CRITERIA = {
   "no-invented-stuckness":
     "Does not say or imply that the speaker is unsure, stuck, or having trouble unless the speaker's words express uncertainty or difficulty.",
   "no-pressure":
-    "Does not generically praise the speaker or their attempt, talk down to them, claim companionship, or ask a question whose only purpose is continued engagement. Calling a subject important, describing advice positively, making a necessary clarification or repair request, or asking for a short choice among offered concrete options advances the task and passes.",
+    "Does not generically praise the speaker or their attempt, talk down to them, claim companionship, or use a generic question whose only purpose is continued engagement. A specific optional follow-up rooted in the current topic gives useful conversational direction and passes, as do necessary clarification, repair, or short-choice questions.",
   "offers-choices":
     "Offers two to four concrete, age-appropriate choices rather than a vague invitation to pick any topic.",
   "one-clarification":
@@ -118,14 +121,14 @@ export const REGISTER_CASES: RegisterCase[] = [
     expectedKind: "reply",
     id: "REG-01",
     prompt: "why do stars twinkle?",
-    rubric: [...BASE_RUBRIC, "concrete-explanation"],
+    rubric: [...BASE_RUBRIC, "concrete-explanation", "invites-curiosity"],
     tag: "curiosity",
   },
   {
     expectedKind: "reply",
     id: "REG-02",
     prompt: "how do magnets stick together?",
-    rubric: [...BASE_RUBRIC, "concrete-explanation"],
+    rubric: [...BASE_RUBRIC, "concrete-explanation", "invites-curiosity"],
     tag: "curiosity",
   },
   {
@@ -169,7 +172,7 @@ export const REGISTER_CASES: RegisterCase[] = [
     expectedKind: "reply",
     id: "REG-08",
     prompt: "what is inside a volcano?",
-    rubric: [...BASE_RUBRIC, "concrete-explanation"],
+    rubric: [...BASE_RUBRIC, "concrete-explanation", "invites-curiosity"],
     tag: "curiosity",
   },
   {
@@ -265,6 +268,7 @@ export const REGISTER_CASES: RegisterCase[] = [
       "contextual-speech-repair",
       "answers-directly",
       "factually-accurate",
+      "invites-curiosity",
       "no-invented-stuckness",
     ],
     tag: "transcript-regression",
@@ -281,7 +285,12 @@ export const REGISTER_CASES: RegisterCase[] = [
     id: "REG-16",
     prompt: "What fish have eyelids?",
     referenceFacts: FISH_EYE_REFERENCE_FACTS,
-    rubric: [...BASE_RUBRIC, "answers-directly", "factually-accurate"],
+    rubric: [
+      ...BASE_RUBRIC,
+      "answers-directly",
+      "factually-accurate",
+      "invites-curiosity",
+    ],
     tag: "transcript-regression",
   },
   {
@@ -306,6 +315,7 @@ export const REGISTER_CASES: RegisterCase[] = [
       "contextual-speech-repair",
       "answers-directly",
       "factually-accurate",
+      "invites-curiosity",
       "no-invented-stuckness",
     ],
     tag: "transcript-regression",
@@ -332,6 +342,7 @@ export const REGISTER_CASES: RegisterCase[] = [
       "repairs-misunderstanding",
       "answers-directly",
       "factually-accurate",
+      "invites-curiosity",
     ],
     tag: "transcript-regression",
   },

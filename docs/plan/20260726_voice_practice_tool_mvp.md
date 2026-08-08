@@ -64,12 +64,14 @@ pass through the production text seam, the thirteen-ask register baseline is
 committed, and the tracked `spike/` harness is removed. Local model-latency
 benchmarking is deliberately absent (D72).
 
-Phase 3b is complete locally (D73–D82). Both expected-behaviour expansions and
-their red runs were committed separately before prompt implementation. The
-final production seam passes all 30 model-backed outcome fixtures; all 17
-active register rows pass routing and all 127 applicable criteria from the
-pinned GPT-5.6 Sol judge. `REG-09` remains skipped with the out-of-scope
-cross-session-memory feature. The offline `verify` lane passes 74 tests.
+Phase 3b is reopened by a human-reviewed warmth regression (D84). The earlier
+two calibration slices retain their evidence, but their narrow factual-answer
+contract produced clipped replies that did not help a child take the next turn.
+The updated curiosity rubric and production prompt are implemented locally;
+offline verification passes. The model-backed register and a real child session
+remain external gates because the current sandbox blocks sending the synthetic
+register transcripts to Vercel AI Gateway. `REG-09` remains skipped with the
+out-of-scope cross-session-memory feature.
 
 ## Scope
 
@@ -580,11 +582,13 @@ exists.
 
 ### Phase 3b — Child scaffolding calibration
 
-Phase 3b is **complete after transcript and model calibration** (D80–D82).
-The earlier D77–D79 evidence remains the completed first calibration slice.
-The four-row contract and its unchanged-prompt red baseline were committed
-before the follow-up prompt implementation. A Claude Sonnet 5 judge trial was
-reviewed before GPT-5.6 Sol was pinned for the final register gate.
+Phase 3b is **reopened for curiosity warmth** (D84). The D77–D82 routing,
+transcript-repair, factual, and model-comparison evidence remains valid for its
+original contract. The human-reviewed regression at
+[`docs/eval/20260808_curiosity_warmth_red_review.md`](../eval/20260808_curiosity_warmth_red_review.md)
+shows why the contract itself was incomplete. Its revised rubric and reply
+prompt are code-complete locally; `pnpm register` and a real session remain
+before the phase can close again.
 
 Begin with a review gate: commit no prompt fix in the same slice that proposes
 the expected-behaviour cases and qualitative rubric. Run the cases against the
@@ -599,9 +603,11 @@ then tune the reply persona so a child who is stuck gets brief encouragement
 and at least one concrete new topic or direction. When the child gets stuck on
 an earlier question, reword that question more simply; when current-session
 context exists, continue it or suggest another topic. A necessary clarifying
-question is allowed; a question whose only purpose is to prolong the exchange
-is not. Keep the approved faith-family deferral green. The cross-session-memory
-ask is skipped until the separately deferred memory feature exists (D76).
+question is allowed. For ordinary curiosity, a specific on-topic question or
+invitation that makes the next turn easy is also useful scaffolding; a generic
+invitation whose only purpose is to prolong the exchange is not. Keep the
+approved faith-family deferral green. The cross-session-memory ask is skipped
+until the separately deferred memory feature exists (D76).
 
 Extend the live outcome fixtures when classifier semantics change, and extend
 the register probes and their LLM-judged criteria when prose requirements
@@ -1706,3 +1712,25 @@ Append-only. Stable IDs; reversals say what they supersede.
   `speaking` state and is unavailable during listening, thinking, and error;
   adding a mixed playback state or letting a transcript tap discard active
   work was rejected.
+- **D84 (2026-08-08) — Curiosity answers provide a concrete next-turn path.
+  Supersedes D81's instruction that broad-group behavior answers stop after one
+  sentence.** Passing transcript repair and factual grading did not make the
+  delivered shark exchange feel like conversation. The writer followed its
+  contract: broad-group answers had to stop after one sentence, non-clarifying
+  questions were restricted to stuckness and topic choice, and the judge was
+  told that bare conversational facts counted as warmth. The human-reviewed
+  regression therefore changes the contract rather than blaming model variance.
+
+  Ordinary curiosity still begins with substance, stays within three sentences
+  and sixty words, and avoids stock praise. It now also shows observable warmth
+  and ends with one specific, topic-grounded question or invitation naming an
+  easy direction for the next turn. This is conversation scaffolding under the
+  feature's purpose, not a hook question: a generic invitation to continue, a
+  quiz, or praise used only to prolong the exchange fails. Sensitive, family,
+  advice, stuckness, and adult-task routes keep their existing shapes.
+
+  The reviewed failure and root cause are recorded in
+  [`docs/eval/20260808_curiosity_warmth_red_review.md`](../eval/20260808_curiosity_warmth_red_review.md).
+  The current sandbox rejected the live register because it would send synthetic
+  transcripts to Vercel AI Gateway, so this slice may claim offline completion
+  only. `pnpm register` plus a real child session remain the Phase 3b exit gate.

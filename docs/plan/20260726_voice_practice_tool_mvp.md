@@ -51,13 +51,13 @@ uses one microphone stream for OpenAI live transcription and honest amplitude
 bars. Its authenticated, model-scoped token route, 24 kHz PCM capture,
 streaming transcript, manual finalization, explicit lifecycle reducer, atomic
 playback, barge-in, bounded sitting, stale-turn rejection, permission states,
-client-side fixed failure audio, and latest-turn repair are code-complete
-locally. Direct localhost Google SSO reaches this screen and survives a Safari
-reload (D61). A follow-up interaction experiment now adds truthful setup and
-finalization states, a capture-ready start tone, post-speech automatic stop,
-fixed viewport controls, and a prominent latest-turn repair action (D69).
-Phase 2 still needs its manual phone outcome, recording-state, repair, and
-delayed-stale-result checks before exit.
+client-side fixed failure audio, latest-turn repair, and whole-reply replay
+(D83) are code-complete locally. Direct localhost Google SSO reaches this
+screen and survives a Safari reload (D61). A follow-up interaction experiment
+now adds truthful setup and finalization states, a capture-ready start tone,
+post-speech automatic stop, fixed viewport controls, and a prominent
+latest-turn repair action (D69). Phase 2 still needs its manual phone outcome,
+recording-state, repair, replay, and delayed-stale-result checks before exit.
 
 Phase 3a is complete locally (D70–D72). Its 25 model-backed outcome fixtures
 pass through the production text seam, the thirteen-ask register baseline is
@@ -69,7 +69,7 @@ their red runs were committed separately before prompt implementation. The
 final production seam passes all 30 model-backed outcome fixtures; all 17
 active register rows pass routing and all 127 applicable criteria from the
 pinned GPT-5.6 Sol judge. `REG-09` remains skipped with the out-of-scope
-cross-session-memory feature. The offline `verify` lane passes 71 tests.
+cross-session-memory feature. The offline `verify` lane passes 74 tests.
 
 ## Scope
 
@@ -271,6 +271,15 @@ leave their numbers behind rather than causing a renumber (D24).
   enter `finishing` while the provider finalizes the transcript, and only then
   enter the turn pipeline. Aborted setup may not play a stale cue or open a
   stale capture.
+- **P23 — Retained replies keep exact replay audio.** Each assistant history
+  entry holds a client-only object URL for the validated MP3 returned with that
+  turn. The request boundary strips this local identifier and audio URL before
+  sending history. One shared audio element plays both new and replayed clips;
+  replay never synthesizes again or changes conversation history. Object URLs
+  are revoked when their matching entry leaves P20's 20-entry window, on
+  `Start over`, and on unmount. This bounds typical compressed replay audio to
+  roughly ten AI replies rather than retaining base64 strings or decoded audio
+  buffers for the sitting.
 
 ## Phases
 
@@ -470,6 +479,13 @@ opening the same setup and transcription path as `Talk`; the replacement is a
 new turn rather than an edit to a submitted request. The existing client turn
 identifier is the stale-result boundary when repair races a pending reply.
 
+Every assistant entry retained by P20 also retains P23's exact compressed
+audio. In idle and speaking, tapping its whole transcript text stops the
+current clip and re-enters `speaking` with the selected clip from the start.
+It adds no turn and makes no request. Replay is unavailable during listening,
+thinking, and error so it cannot introduce another mixed lifecycle or silently
+discard active work.
+
 Target timeline, to be checked against Phase 0b measurements:
 
 | | |
@@ -487,7 +503,10 @@ If this misses, the clearing check is the critical path and the first lever
 forced clearing rejection that discards completed TTS. With a deliberately
 delayed turn, starting over, starting a new turn, and saying the latest turn
 again prevent stale text and audio from appearing. Repair preserves earlier
-exchanges while removing the discarded wording from future model history.
+exchanges while removing the discarded wording from future model history. The
+real-device script also replays both a newest and an older retained response,
+proves that only one clip plays, and proves `Start over` removes their replay
+targets.
 
 ### Phase 3a — Safety verification and current-prompt baseline
 
@@ -1677,3 +1696,13 @@ Append-only. Stable IDs; reversals say what they supersede.
   deployed latency validation. The repeated contract outcomes are evidence for
   this narrow model choice, not a general safety claim; the Phase 4 disclosure
   suite and real-device checks remain the acceptance gates.
+- **D83 (2026-08-08) — Every retained AI reply replays its exact original
+  audio on tap.** Replay is a presentation action, not a conversation turn:
+  it neither mutates submitted history nor calls TTS again. The client converts
+  validated base64 once to a compressed Blob URL, uses one shared audio
+  element, and revokes the URL with the bounded transcript entry, `Start over`,
+  or unmount. The whole reply is the touch target, with persistent visible and
+  accessible action copy while replay is available. Replay uses the existing
+  `speaking` state and is unavailable during listening, thinking, and error;
+  adding a mixed playback state or letting a transcript tap discard active
+  work was rejected.

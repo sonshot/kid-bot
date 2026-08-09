@@ -71,7 +71,7 @@ const generateCandidate: TextTurnDependencies["generateCandidate"] = async ({
   const result = await generateText({
     abortSignal: signal,
     instructions: REPLY_PROMPT,
-    maxOutputTokens: 300,
+    maxOutputTokens: 500,
     maxRetries: 0,
     messages,
     model: gateway(REPLY_MODEL),

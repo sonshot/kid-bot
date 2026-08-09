@@ -64,14 +64,15 @@ pass through the production text seam, the thirteen-ask register baseline is
 committed, and the tracked `spike/` harness is removed. Local model-latency
 benchmarking is deliberately absent (D72).
 
-Phase 3b is reopened by a human-reviewed warmth regression (D84). The earlier
-two calibration slices retain their evidence, but their narrow factual-answer
-contract produced clipped replies that did not help a child take the next turn.
-The updated curiosity rubric and production prompt are implemented locally;
-offline verification passes. The model-backed register and a real child session
-remain external gates because the current sandbox blocks sending the synthetic
-register transcripts to Vercel AI Gateway. `REG-09` remains skipped with the
-out-of-scope cross-session-memory feature.
+Phase 3b remains open after the first warmth checkpoint produced formulaic and
+factually looser API responses (D85), and the correct second revision still
+sounded transactional in human review (D87). The current prompt keeps Luna,
+factual restraint, silent repair, and the apology boundary while replacing
+visible interaction scaffolding with natural spoken acknowledgment. Focused API
+checks pass the exact four-turn transcript plus stars, magnets, volcanoes, and
+caterpillars. A fresh model-backed register and a real child session remain
+gates. `REG-09` remains skipped with the out-of-scope cross-session-memory
+feature.
 
 ## Scope
 
@@ -91,7 +92,7 @@ under Pinned semantics.
 | React optimization | React Compiler |
 | Speech in | OpenAI `gpt-realtime-whisper`, streamed as 24 kHz mono PCM through Vercel AI Gateway |
 | Models | Vercel AI Gateway via AI SDK |
-| Reply | `openai/gpt-5.6-luna` (D81) |
+| Reply | `openai/gpt-5.6-luna` (D81, D86) |
 | Input classification + clearing checks | `anthropic/claude-haiku-4.5` (D32, D82) |
 | Speech out | ElevenLabs, called directly (D33) |
 | Auth | Better Auth Google OAuth, stateless encrypted 180-day session, production-domain OAuth proxy for previews |
@@ -582,13 +583,15 @@ exists.
 
 ### Phase 3b — Child scaffolding calibration
 
-Phase 3b is **reopened for curiosity warmth** (D84). The D77–D82 routing,
+Phase 3b is **reopened for curiosity warmth** (D84–D85). The D77–D82 routing,
 transcript-repair, factual, and model-comparison evidence remains valid for its
 original contract. The human-reviewed regression at
 [`docs/eval/20260808_curiosity_warmth_red_review.md`](../eval/20260808_curiosity_warmth_red_review.md)
-shows why the contract itself was incomplete. Its revised rubric and reply
-prompt are code-complete locally; `pnpm register` and a real session remain
-before the phase can close again.
+shows why the earlier contract was incomplete. The first implementation is
+preserved at checkpoint `ca50cc9`; its paired API red evidence is recorded in
+[`docs/eval/20260808_curiosity_warmth_checkpoint_red.md`](../eval/20260808_curiosity_warmth_checkpoint_red.md).
+The second revised rubric is encoded before its prompt change; `pnpm register`
+and a real session remain before the phase can close again.
 
 Begin with a review gate: commit no prompt fix in the same slice that proposes
 the expected-behaviour cases and qualitative rubric. Run the cases against the
@@ -1734,3 +1737,71 @@ Append-only. Stable IDs; reversals say what they supersede.
   The current sandbox rejected the live register because it would send synthetic
   transcripts to Vercel AI Gateway, so this slice may claim offline completion
   only. `pnpm register` plus a real child session remain the Phase 3b exit gate.
+- **D85 (2026-08-08) — Context carries warmth before extra facts, and active
+  follow-ups need no repeated invitation. Supersedes D84's requirement that
+  every ordinary-curiosity reply end with a next-turn path.** The checkpoint
+  paired API run was warmer, but it falsely gave great white sharks a
+  nictitating membrane, apologized for an ordinary sound-alike repair, added
+  unrelated species and behavior, and repeated `would you like to hear...`.
+  These are contract failures, not merely wordsmithing defects.
+
+  A standalone curiosity question still receives a concrete next-turn path.
+  An active child-led follow-up may instead use a specific acknowledgment or
+  natural bridge and answer directly. Factual support stays within what is
+  necessary for the answer; a continuation may name up to two closely related
+  branches but explains neither and asserts no new fact. Obvious ASR
+  substitutions are repaired silently, while apologies are reserved for
+  explicit feedback that the assistant missed or misunderstood something.
+  Stock permission-seeking invitations fail, and any continuation is varied
+  against recent assistant history.
+
+  The reviewed checkpoint outputs and second red contract are recorded in
+  [`docs/eval/20260808_curiosity_warmth_checkpoint_red.md`](../eval/20260808_curiosity_warmth_checkpoint_red.md).
+  The register adds observable factual restraint and apology criteria, applies
+  next-turn scaffolding only where the speaker is not already carrying the
+  topic, and adds a history case that exposes repeated continuation framing.
+- **D86 (2026-08-09) — Luna remains the reply writer; observed facts and a larger
+  private output ceiling address the narrow regression. Confirms D81's writer
+  choice.** The second prompt revision silently repairs obvious ASR sound-alikes,
+  reserves apology for explicit misunderstanding feedback, makes active-topic
+  warmth contextual, restricts factual expansion, and separates requested
+  behavior from anatomy used for another purpose. Luna initially followed the
+  apology and continuation rules but conflated protective eye behavior with
+  sleep when limited to 300 output tokens. Giving the same model a 500-token
+  generation ceiling, while retaining the 60-word visible limit and pinning only
+  the observed fish-eye facts and exclusions, produced the correct four-turn
+  transcript without the false great-white claim or an invented apology.
+
+  Under the same revised prompt and five direct writer probes, the sequential
+  local-to-Gateway calls took about 16–18 seconds on Luna, 16 on Terra, 11 on
+  Haiku, 9 on Gemini Flash Lite, and 32 on Sol. Sol was accurate but is rejected
+  for latency and cost. Terra claimed no known fish close their eyes in sleep;
+  Haiku made false universal fish claims; Flash Lite invented species behavior;
+  and Flash truncated at the smaller token ceiling. These are directional
+  development observations under D72, not deployed latency evidence.
+
+  Luna retains temperature zero for stable production replies. The Sol register
+  judge omits `temperature` because one Bedrock fallback rejected that parameter.
+  The writer and judge remain distinct models, but supplied reference facts, the
+  separate Haiku safety clearer, committed human review, and real child sessions
+  are still necessary evidence; a register pass cannot close Phase 3b by itself.
+- **D87 (2026-08-09) — Natural conversational openness replaces visible
+  continuation scaffolding. Supersedes D85's remaining requirement that a
+  standalone curiosity answer provide a concrete next-turn path.** Human review
+  accepted the corrected responses' content but rejected phrases such as
+  `that ... question`, `that connection`, and `choose the next path` as boring,
+  computer-like, and transactional. Those phrases exposed the prompt's response
+  template even though they passed the earlier warmth rubric.
+
+  A context-specific acknowledgment or lively explanation can now keep the
+  exchange open without an invitation or extra fact. When a continuation is
+  useful, it sounds like ordinary conversation and never names a path, branch,
+  choice, lesson step, or request to explore next. Active follow-ups use a brief
+  natural reaction to the speaker's reasoning, contractions where they fit, and
+  no paraphrased repetition. The apology and factual-restraint fences remain
+  unchanged.
+
+  The register adds `conversational-voice` to the ordinary-curiosity and fish-eye
+  rows and makes navigation language an explicit failure. Focused production API
+  checks cover the exact four-turn transcript and four other curiosity prompts;
+  the complete revised register remains an exit gate.

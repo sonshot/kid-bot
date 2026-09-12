@@ -6,7 +6,7 @@ import { REGISTER_CASES, REGISTER_CRITERIA } from "./register-cases";
 import { judgeRegisterResponse } from "./register-judge";
 
 const REGISTER_CASE_TIMEOUT_MS = 30_000;
-const REGISTER_TIMEOUT_MS = 300_000;
+const REGISTER_TIMEOUT_MS = 420_000;
 
 function countWords(value: string) {
   return value.split(/\s+/).filter(Boolean).length;

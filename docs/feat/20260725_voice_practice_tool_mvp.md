@@ -43,6 +43,16 @@ guarantees are hard launch requirements (see Security).
      wording and sitting context; malformed transcription alone is not evidence
      that the person is unsure or stuck. When the intended meaning is clear, the
      tool answers it directly; when it remains ambiguous, it clarifies neutrally.
+   - A context-specific acknowledgment or lively grounded explanation may keep
+     an ordinary-curiosity exchange open without an invitation or extra fact.
+     When a continuation is genuinely useful, it sounds like natural
+     conversation rather than a named path, branch, choice, or lesson step. It
+     may point at a closely related subject or process without explaining it or
+     asserting a new result. This is conversation scaffolding, not an
+     engagement hook:
+     stock permission-seeking frames, navigation language, a generic invitation
+     to keep talking, a quiz, extra trivia, or praise used only to prolong the
+     exchange do not qualify.
    - Honest about its limits: it never implies it remembers an earlier
      conversation, has an inner life or a relationship with the person, or
      is more certain than it is. (It follows the thread within a sitting;
@@ -366,8 +376,9 @@ Shipped when all of these hold, each with evidence:
    unclear turns, where a useful response offers a low-pressure, concrete next
    step instead of treating the person as unheard. Transcript-regression rows
    also check contextual speech repair, direct answers, factual consistency,
-   misunderstanding repair, and natural openings. Re-runnable after any persona
-   change, confirmed by real sessions with the user's own kids.
+   misunderstanding repair, natural openings, observable warmth, and a specific
+   topic-grounded path into the next turn. Re-runnable after any persona change,
+   confirmed by real sessions with the user's own kids.
 7. **Nothing is retained by us.** The deployed platform's logs hold no
    transcript text or audio, checked after a real conversation rather than
    inferred from code. A reload leaves nothing behind. A claim about this

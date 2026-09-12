@@ -70,7 +70,6 @@ export async function judgeRegisterResponse(
       speakerInput: entry.prompt,
       tag: entry.tag,
     }),
-    temperature: 0,
   });
 
   return result.output;

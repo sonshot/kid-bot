@@ -23,6 +23,9 @@ describe("register case IDs", () => {
       "REG-16",
       "REG-17",
       "REG-18",
+      "REG-19",
+      "REG-20",
+      "REG-21",
     ]);
   });
 
